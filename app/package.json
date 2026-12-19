@@ -1,0 +1,29 @@
+{
+  "name": "meter8004-app",
+  "version": "0.1.0",
+  "description": "Meter8004 x402 HTTP 402 payment gateway, ERC-8004 discovery API, MCP server, and developer console for Celo (USDm).",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "meter8004-mcp": "./dist/src/mcp.js"
+  },
+  "scripts": {
+    "clean": "node -e \"import('node:fs').then(fs => fs.rmSync('dist', { recursive: true, force: true }))\"",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/server.js",
+    "dev": "tsc -p tsconfig.json && node dist/src/server.js",
+    "mcp": "node dist/src/mcp.js",
+    "test": "tsc -p tsconfig.json && node --test dist/test/*.test.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "viem": "^2.23.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.2"
+  }
+}

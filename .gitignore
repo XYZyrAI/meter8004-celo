@@ -1,0 +1,51 @@
+# Environment & Secrets (NEVER commit real keys, mnemonics, or credentials)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*secret*
+*mnemonic*
+*seed*
+
+# Foundry / Solidity build artifacts
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+contracts/lib/
+out/
+cache/
+broadcast/
+
+# Node / TypeScript / Frontend build artifacts
+node_modules/
+dist/
+build/
+.vite/
+.turbo/
+*.tsbuildinfo
+
+# Logs & OS junk
+.vercel/
+docs/FOUNDER_YOU_CHECKLIST.md
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / IDE local state
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Coverage & temp
+coverage/
+lcov.info
+tmp/
+*.tmp
+*.bak
