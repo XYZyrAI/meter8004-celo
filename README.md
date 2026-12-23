@@ -157,7 +157,7 @@ All results below were run locally after final code edits (`2026-12-19`):
 
 ## Builder & License
 
-- **Builder / Org:** **XYZyrAI** — `zyrathegreat@proton.me` · Thailand
+- **Builder / Org:** **XYZyrAI** · Thailand
 - **GitHub:** [https://github.com/XYZyrAI](https://github.com/XYZyrAI) *(target repo: `XYZyrAI/meter8004-celo`)*
 - **X (Twitter):** [@XYZyrA0](https://x.com/XYZyrA0)
 - **Telegram:** `@Super18User`
