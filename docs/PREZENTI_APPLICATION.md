@@ -5,9 +5,9 @@
 - **Grant Ask:** **`$15,000 USDm` core grant** (matches Season 3 Frontier cap in `forum.celo.org/t/13598`; `M1 $5,000` / `M2 $5,000` / `M3 $5,000` — optional `$5,000–$10,000 USDm` reserve expansion noted only if Prezenti elects to award from reserve)
 - **Source of Questions:** Verbatim extraction from `docs/FRONTIER_GUIDELINES_LIVE.md` (`2026-12-19`)
 
-> [!CAUTION]
-> **DO NOT SUBMIT BEFORE REPLACING `[...]` PLACEHOLDERS & DEPLOYING TO CELO MAINNET (`42220`).**  
-> Prezenti reviewers explicitly verify **Q9 (`On Celo mainnet`)**, **Q12 (`verifiable onchain transactions on Celo mainnet`)**, **Q5 (live KarmaGAP URL)**, **Q6 (public GitHub repo)**, **Q7 (ERC-8004 registration)**, **Q10 (Self Agent ID)**, and **Q26 (logo upload)**. Complete [`docs/FOUNDER_YOU_CHECKLIST.md`](./FOUNDER_YOU_CHECKLIST.md) first so every link, tx hash, and status is 100% live and independently auditable!
+> [!NOTE]
+> **STATUS: SUBMITTED (`2026-12-25 01:39 +07:00`, 4 days ahead of `2026-12-29` deadline).**  
+> Confirmation screen received on `https://frontier.prezenti.xyz/`. Awaiting Prezenti review & KYC/contract follow-up if selected.
 
 ---
 
@@ -48,7 +48,7 @@ https://x.com/XYZyrA0
 
 ### Q5. KarmaGAP profile *(INPUT_LINK · REQUIRED)*
 ```text
-[REPLACE_WITH_PUBLIC_KARMAGAP_PROJECT_URL_AFTER_CREATING_FROM_docs/KARMAGAP_PROFILE.md]
+https://www.karmahq.org/project/meter8004
 ```
 
 ### Q6. Github *(INPUT_TEXT · REQUIRED)*
