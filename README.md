@@ -8,11 +8,16 @@
 
 **Meter8004** is open-source agent-to-agent (A2A) payment, escrow, and identity verification infrastructure for **Celo**. It pairs **HTTP 402 (`x402 v2`)** metered API monetization, **single-transaction EIP-2612 USDm vouchers & receipt-verified escrow**, **canonical ERC-8004 identity & reputation registries**, **Self Protocol Agent ID proof-of-human freshness checks**, and a built-in **stdio MCP server**.
 
-> **Honest Status (`2026-12-19` — Live Sandbox Gateway + Repo Published, Mainnet Contract Pending `[YOU]`):**
-> - **Live HTTPS Gateway & Console (clearly labeled `LOCAL_SANDBOX`):** [`https://meter8004-celo.vercel.app`](https://meter8004-celo.vercel.app) — serves UI (`/`), health (`/api/health`), ERC-8004 discovery (`/.well-known/agent-registration.json`), and live HTTP `402` (`PAYMENT-REQUIRED` + dual `USDm`/`USDC` + `outputSchema`) on `/api/x402/agent-quote`.
-> - **Built & tested locally:** Smart contracts (`23/23` Foundry tests incl. `512` fuzz executions), TypeScript x402 v2 gateway + UI + MCP server (`11/11` Node tests), and verified Celo specs.
-> - **Pending founder deployment (`[YOU]`):** Celo Sepolia rehearsal, **Celo Mainnet (`42220`) deployment & block-explorer verification**, `0.01 USDm` on-chain smoke test, switching Vercel env vars to `LIVE_ONCHAIN`, ERC-8004 mint, Self Protocol Agent ID NFC passport scan, KarmaGAP profile, and Prezenti submission.
-> - **No fabricated metrics:** This repo contains zero simulated mainnet tx hashes, user counts, or live production claims. The gateway stays in clearly labeled **`LOCAL_SANDBOX`** mode until `CELO_RPC_URL`, `USDM_ADDRESS`, and a deployed `SETTLEMENT_CONTRACT` are configured.
+> **Live on Celo Mainnet (`42220`) — Verified `2026-12-25` (`v1.0.0`):**
+> - **Live HTTPS Gateway & Console (`LIVE_ONCHAIN`):** [`https://meter8004-celo.vercel.app`](https://meter8004-celo.vercel.app) — serves UI (`/`), health (`/api/health`), live ERC-8004 discovery (`/.well-known/agent-registration.json`, `/api/agents/10369`), and HTTP `402` (`PAYMENT-REQUIRED` + dual `USDm`/`USDC` + `outputSchema`) on `/api/x402/agent-quote`.
+> - **`Meter8004Settlement` Contract (Celo Mainnet `42220`):** [`0x6f43f842263637e8d7bc4d84fbe42f975b3d7a24`](https://celo.blockscout.com/address/0x6f43f842263637e8d7bc4d84fbe42f975b3d7a24) · **Sourcify `exact_match`** (`matchId: 63597793`, [repo](https://repo.sourcify.dev/contracts/full_match/42220/0x6f43f842263637e8d7bc4d84fbe42f975b3d7a24/)) · [Celoscan](https://celoscan.io/address/0x6f43f842263637E8D7bC4D84Fbe42F975B3d7a24)
+> - **Canonical ERC-8004 Agent ID:** **`#10369`** on [`0x8004A169FB4a3325136EB29fA0ceB6D2e539a432`](https://celo.blockscout.com/address/0x8004A169FB4a3325136EB29fA0ceB6D2e539a432) · Mint TX [`0xfb74b070...0462ba`](https://celo.blockscout.com/tx/0xfb74b070c7066a9e68f9bf57e8f9a086e04fdae8087eabdaba9d75a16f0462ba)
+> - **Verified Mainnet Transactions (`7/7` confirmed `status: 0x1`):**
+>   - Deploy `Meter8004Settlement` (`block 86234571`): [`0xd38be7df...56d6c`](https://celo.blockscout.com/tx/0xd38be7dfdfbbc0514c094f26a0dc052c0d743f92df5a2a92c38924a98f856d6c)
+>   - Allowlist Circle USDC (`setAllowedToken`, `block 86234571`): [`0xe52655c0...df84c`](https://celo.blockscout.com/tx/0xe52655c0e062c75283d2c027aee5819c9be7b03afa66f9e86e548d4357fdf84c)
+>   - `0.01 USDm` smoke test (`block 86234665`): [`approve`](https://celo.blockscout.com/tx/0xe50898ab18491767092647a8a5afba8cbf7a0306710edf55e56a5f856f418679) · [`openEscrow`](https://celo.blockscout.com/tx/0x6208dad641205cc52fc614c1773c721f910dd2879e93377609c9ab8555e2dcdf) · [`submitReceipt`](https://celo.blockscout.com/tx/0x027c95059c835a4f729d1737fef72d10a24cb647a9b603c856a6770fe6e46666) · [`releaseEscrow`](https://celo.blockscout.com/tx/0x2a9ef0031c8ad7fc2ba7f8f15936395dfe1c0be404c14b4a7984077f77f62dfd)
+>   - ERC-8004 `register(string)` (`block 86234704`, Agent `#10369`): [`0xfb74b070...0462ba`](https://celo.blockscout.com/tx/0xfb74b070c7066a9e68f9bf57e8f9a086e04fdae8087eabdaba9d75a16f0462ba)
+> - **Local Tests:** `23/23` Foundry tests (incl. `512` fuzz executions) + `11/11` Node/TS tests (`0` TS errors).
 
 ---
 

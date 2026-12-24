@@ -39,7 +39,7 @@ XYZyrAI
 ```text
 https://meter8004-celo.vercel.app
 ```
-*(Live HTTPS gateway serving developer console UI, `/api/health`, `/api/x402/*`, and `/.well-known/agent-registration.json` — currently `LOCAL_SANDBOX` until Celo Mainnet contract deploy switches Vercel env vars to `LIVE_ONCHAIN`.)*
+*(Live HTTPS gateway in `LIVE_ONCHAIN` mode on Celo Mainnet `42220`, serving developer console UI, `/api/health`, `/api/agents/10369`, `/api/x402/*`, and `/.well-known/agent-registration.json`.)*
 
 ### Q4. X Handle *(INPUT_LINK · REQUIRED)*
 ```text
@@ -60,16 +60,15 @@ https://github.com/XYZyrAI/meter8004-celo
 ### Q7. ERC-8004 registration. *(INPUT_TEXT · REQUIRED)*
 > *"Teams must register their agent/project under the ERC-8004 identity standard so it's discoverable and verifiable across the agent ecosystem. \*AI Infrastructure projects are not included in this"*
 ```text
-eip155:42220:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432 — Agent ID #[MINTED_AGENT_ID] | Registration JSON: https://meter8004-celo.vercel.app/.well-known/agent-registration.json | Mint TX: [MINT_TX_HASH]
+eip155:42220:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432 — Agent ID #10369 | Registration JSON: https://meter8004-celo.vercel.app/.well-known/agent-registration.json | Mint TX: 0xfb74b070c7066a9e68f9bf57e8f9a086e04fdae8087eabdaba9d75a16f0462ba
 ```
-*(Register via `docs/ERC8004_SELF_REGISTRATION.md` before submitting.)*
 
 ### Q8. Is your project fully open source *(REQUIRED)*
 **Select:** `Yes` *(MIT License, `Copyright (c) 2026 XYZyrAI`.)*
 
 ### Q9. Deployed on Celo mainnet. *(REQUIRED)*
 > *"Your project must have a working deployment on Celo. We will verify this."*
-**Select (ONLY after deploying!):** `On Celo mainnet`
+**Select:** `On Celo mainnet` *(deployed at `0x6f43f842263637e8d7bc4d84fbe42f975b3d7a24`, Sourcify `exact_match`)*
 
 ### Q10. Self Agent ID. *(REQUIRED)*
 > *"Teams must use Self Protocol's Agent ID for identity, ensuring sybil-resistant, verifiable agent identity on Celo."*
@@ -102,26 +101,24 @@ Non-custodial USDm/USDC x402 v2 settlement router, receipt-verified escrow contr
 ### Q12. Verifiable onchain activity. *(TEXTAREA · REQUIRED)*
 > *"Teams must produce easily verifiable onchain transactions on Celo mainnet that demonstrate real usage of the deployed infrastructure."*
 ```text
-[UPDATE BEFORE SUBMITTING — DO NOT LEAVE PLACEHOLDERS!]
-
 Deployed Celo Mainnet (Chain ID 42220) Addresses:
-- Meter8004Settlement: [DEPLOYED_CONTRACT_ADDRESS] (Blockscout: https://celo.blockscout.com/address/[DEPLOYED_CONTRACT_ADDRESS])
-- Canonical ERC-8004 IdentityRegistry (v2.0.0): 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432
+- Meter8004Settlement: 0x6f43f842263637e8d7bc4d84fbe42f975b3d7a24 (Blockscout: https://celo.blockscout.com/address/0x6f43f842263637e8d7bc4d84fbe42f975b3d7a24 | Celoscan: https://celoscan.io/address/0x6f43f842263637E8D7bC4D84Fbe42F975B3d7a24 | Sourcify exact_match: https://repo.sourcify.dev/contracts/full_match/42220/0x6f43f842263637E8D7bC4D84Fbe42F975B3d7a24/)
+- Canonical ERC-8004 IdentityRegistry (v2.0.0): 0x8004A169FB4a3325136EB29fA0ceB6D2e539a432 (Agent ID #10369)
 - Canonical ERC-8004 ReputationRegistry (v2.0.0): 0x8004BAa17C55a88189AE136b182e5fdA19dE9b63
 - Canonical SelfAgentRegistry: 0xaC3DF9ABf80d0F5c020C06B04Cced27763355944
 - Mento USDm: 0x765DE816845861e75A25fCA122bb6898B8B1282a
 - Circle USDC (allowlisted): 0xcebA9300f2b948710d2653dD7B07f33A8B32118C
 
-Verifiable Mainnet Transactions (executed via script/SmokeTestMeter8004.s.sol & cast):
-1. Contract deployment TX: [DEPLOY_TX_HASH]
-2. ERC-8004 agent registration (Agent ID #[MINTED_AGENT_ID]): [ERC8004_MINT_TX_HASH]
-3. Self Protocol Agent ID proof verification (Self ID #[SELF_AGENT_ID], if completed): [SELF_ID_TX_HASH]
-4. Live 0.01 USDm escrow round-trip (approve -> openEscrow -> submitReceipt -> releaseEscrow):
-   - openEscrow TX: [OPEN_ESCROW_TX_HASH]
-   - submitReceipt TX: [SUBMIT_RECEIPT_TX_HASH]
-   - releaseEscrow TX: [RELEASE_ESCROW_TX_HASH]
-5. Optional ERC-8004 reputation attestation TX (attestEscrowFeedback, requires separate non-owner provider wallet): [ATTEST_TX_HASH]
-6. Live public HTTPS gateway health & x402 challenge: https://meter8004-celo.vercel.app/api/health and https://meter8004-celo.vercel.app/api/x402/agent-quote (returns HTTP 402 with PAYMENT-REQUIRED + dual USDm/USDC + outputSchema).
+Verifiable Mainnet Transactions (all status 0x1, Celo Mainnet 42220):
+1. Contract deployment TX (block 86234571): 0xd38be7dfdfbbc0514c094f26a0dc052c0d743f92df5a2a92c38924a98f856d6c
+2. Allowlist Circle USDC TX (setAllowedToken, block 86234571): 0xe52655c0e062c75283d2c027aee5819c9be7b03afa66f9e86e548d4357fdf84c
+3. Live 0.01 USDm escrow round-trip (block 86234665):
+   - approve(0.01 USDm) TX: 0xe50898ab18491767092647a8a5afba8cbf7a0306710edf55e56a5f856f418679
+   - openEscrow TX: 0x6208dad641205cc52fc614c1773c721f910dd2879e93377609c9ab8555e2dcdf
+   - submitReceipt TX: 0x027c95059c835a4f729d1737fef72d10a24cb647a9b603c856a6770fe6e46666
+   - releaseEscrow TX: 0x2a9ef0031c8ad7fc2ba7f8f15936395dfe1c0be404c14b4a7984077f77f62dfd
+4. ERC-8004 agent registration (Agent ID #10369, block 86234704): 0xfb74b070c7066a9e68f9bf57e8f9a086e04fdae8087eabdaba9d75a16f0462ba
+5. Live HTTPS gateway (LIVE_ONCHAIN): https://meter8004-celo.vercel.app/api/health , https://meter8004-celo.vercel.app/api/agents/10369 , https://meter8004-celo.vercel.app/.well-known/agent-registration.json , and https://meter8004-celo.vercel.app/api/x402/agent-quote (HTTP 402 with PAYMENT-REQUIRED + dual USDm/USDC + outputSchema).
 ```
 
 ### Q13. Please include a demo, if possible *(INPUT_LINK · Optional)*
@@ -240,6 +237,5 @@ Thailand
 ### Q27. Grant L2 Delivery Address. *(INPUT_TEXT · REQUIRED)*
 > *"The Celo address that you will receive the grant funds"*
 ```text
-[CONFIRM_CELO_MAINNET_WALLET_ADDRESS]
+0x7dA66ca0D44B08f11C03dA324915A3a4316c949b
 ```
-*(Note for `[YOU]`: verify whether to reuse your existing EVM/Base wallet on Celo Mainnet `42220` or provide a fresh Celo treasury/multisig address — double-check checksum on Blockscout before pasting!)*

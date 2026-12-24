@@ -32,7 +32,7 @@
   "active": true,
   "registrations": [
     {
-      "agentId": 0,
+      "agentId": 10369,
       "agentRegistry": "eip155:42220:0x8004A169FB4a3325136EB29fA0ceB6D2e539a432"
     }
   ],
@@ -48,12 +48,12 @@
     "x402FacilitatorUrl": "https://api.x402.celo.org",
     "permit2Address": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
     "x402ExactPermit2Proxy": "0x402085c248EeA27D92E8b30b2C58ed07f9E20001",
-    "settlementContract": "[DEPLOYED_METER8004_SETTLEMENT_ADDRESS]",
+    "settlementContract": "0x6f43f842263637e8d7bc4d84fbe42f975b3d7a24",
     "reputationRegistry": "0x8004BAa17C55a88189AE136b182e5fdA19dE9b63",
     "selfAgentRegistry": "0xaC3DF9ABf80d0F5c020C06B04Cced27763355944",
     "selfValidationRegistry": "0x71a025e0e338EAbcB45154F8b8CA50b41e7A0577",
     "pricingEndpoint": "https://meter8004-celo.vercel.app/api/endpoints",
-    "payoutAddress": "[CONFIRM_CELO_MAINNET_WALLET_ADDRESS]",
+    "payoutAddress": "0x7dA66ca0D44B08f11C03dA324915A3a4316c949b",
     "sourceRepo": "https://github.com/XYZyrAI/meter8004-celo"
   }
 }

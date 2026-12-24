@@ -17,12 +17,12 @@
 | **Team / Org** | `XYZyrAI` |
 | **Category / Tags** | `AI`, `AI Agents`, `x402`, `ERC-8004`, `Payments`, `Stablecoins`, `USDm`, `MCP`, `Self Protocol`, `Infrastructure` |
 | **GitHub Repo** | `https://github.com/XYZyrAI/meter8004-celo` *(live public MIT repo)* |
-| **Website / Live Demo** | `https://meter8004-celo.vercel.app` *(live HTTPS sandbox gateway; switches to `LIVE_ONCHAIN` after mainnet deploy)* |
+| **Website / Live Demo** | `https://meter8004-celo.vercel.app` *(live `LIVE_ONCHAIN` gateway on Celo Mainnet `42220`)* |
 | **X (Twitter)** | `https://x.com/XYZyrA0` |
 | **Contact Email** | `zyrathegreat@proton.me` |
 | **License** | `MIT` |
 | **Primary Network** | `Celo Mainnet (Chain ID 42220)` · Testnet: `Celo Sepolia (Chain ID 11142220)` |
-| **Payout / Team Wallet** | `[CONFIRM_CELO_MAINNET_WALLET_ADDRESS]` |
+| **Payout / Team Wallet** | `0x7dA66ca0D44B08f11C03dA324915A3a4316c949b` |
 
 ### Short Summary (2–3 sentences)
 > Meter8004 is open-source agent-to-agent (A2A) settlement, receipt-verified escrow, and trust infrastructure on Celo. Because Mento USDm (`StableTokenV3`) supports EIP-2612 `permit` only (no EIP-3009) and is absent from `api.x402.celo.org/supported`, Meter8004 pairs single-transaction USDm EIP-712 vouchers and async escrow with canonical USDC x402 v2, `vet402`-ready `outputSchema`, ERC-8004 v2.0.0 identity/reputation attestation, Self Agent ID freshness checks, and a built-in stdio MCP server.
@@ -46,14 +46,16 @@ Autonomous AI agents on Celo need HTTP-native stablecoin micropayments, verifiab
 - **TypeScript Gateway & MCP (`Node v26.15.0`, `viem`-only):** `tsc` `0` errors, `11/11` Node tests passing, bit-for-bit EIP-712 & `PaymentSettled` parity, real stdio MCP smoke test.
 - **Primary Research (`docs/CELO_SPECS.md`):** Live RPC & facilitator verification across Celo Mainnet (`42220`), Celo Sepolia (`11142220`), ERC-8004 v2.0.0, Self Agent ID, Permit2, and `api.x402.celo.org`.
 
-### Public Contract Registry Section (Update Post-Deploy)
-- **`Meter8004Settlement` (Celo Mainnet `42220`):** `[DEPLOYED_CONTRACT_ADDRESS]`
-- **`Meter8004Settlement` (Celo Sepolia `11142220`):** `[SEPOLIA_CONTRACT_ADDRESS]`
+### Public Contract Registry Section (Live on Celo Mainnet `42220`)
+- **`Meter8004Settlement` (Celo Mainnet `42220`):** `0x6f43f842263637e8d7bc4d84fbe42f975b3d7a24` · Sourcify `exact_match` (`matchId: 63597793`) · Blockscout: `https://celo.blockscout.com/address/0x6f43f842263637e8d7bc4d84fbe42f975b3d7a24`
+- **Deploy TX (`block 86234571`):** `0xd38be7dfdfbbc0514c094f26a0dc052c0d743f92df5a2a92c38924a98f856d6c`
+- **Allowlist USDC TX (`setAllowedToken`, `block 86234571`):** `0xe52655c0e062c75283d2c027aee5819c9be7b03afa66f9e86e548d4357fdf84c`
+- **`0.01 USDm` Smoke Test (`block 86234665`):** `approve` `0xe50898ab18491767092647a8a5afba8cbf7a0306710edf55e56a5f856f418679` · `openEscrow` `0x6208dad641205cc52fc614c1773c721f910dd2879e93377609c9ab8555e2dcdf` · `submitReceipt` `0x027c95059c835a4f729d1737fef72d10a24cb647a9b603c856a6770fe6e46666` · `releaseEscrow` `0x2a9ef0031c8ad7fc2ba7f8f15936395dfe1c0be404c14b4a7984077f77f62dfd`
 - **Mento USDm (Mainnet):** `0x765DE816845861e75A25fCA122bb6898B8B1282a`
 - **Circle USDC (Mainnet):** `0xcebA9300f2b948710d2653dD7B07f33A8B32118C`
-- **ERC-8004 `IdentityRegistry` (Mainnet):** `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` *(Agent ID: `#[MINTED_AGENT_ID]`)*
+- **ERC-8004 `IdentityRegistry` (Mainnet):** `0x8004A169FB4a3325136EB29fA0ceB6D2e539a432` *(Agent ID: **`#10369`** · Mint TX: `0xfb74b070c7066a9e68f9bf57e8f9a086e04fdae8087eabdaba9d75a16f0462ba`)*
 - **ERC-8004 `ReputationRegistry` (Mainnet):** `0x8004BAa17C55a88189AE136b182e5fdA19dE9b63`
-- **Self `SelfAgentRegistry` (Mainnet):** `0xaC3DF9ABf80d0F5c020C06B04Cced27763355944` *(Self ID: `#[SELF_AGENT_ID]`)*
+- **Self `SelfAgentRegistry` (Mainnet):** `0xaC3DF9ABf80d0F5c020C06B04Cced27763355944` *(Self ID: `#[SELF_AGENT_ID]` — optional NFC scan)*
 - **Self `SelfValidationRegistry` (Mainnet):** `0x71a025e0e338EAbcB45154F8b8CA50b41e7A0577`
 
 ---
